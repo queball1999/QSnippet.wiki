@@ -56,7 +56,7 @@ Choose your path:
 
 ## Version Info
 
-- **Current Version:** 0.0.5
+- **Current Version:** 0.0.6-beta
 - **Status:** Beta
 - **License:** See LICENSE file
-- **Last Updated:** March 3, 2026
+- **Last Updated:** March 9, 2026

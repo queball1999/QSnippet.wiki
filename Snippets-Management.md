@@ -127,33 +127,23 @@ Choose based on usage context:
 
 ## Organizing with Folders
 
-> **Note:** All folders are at the root level - nested/sub-folders are not currently supported.
-> Sub-folder support is planned for a future release.
+### Nested Folder Structure
 
-### Creating Folder Structure
-
-All snippets live in a single flat list of folders. A well-chosen set of folder names goes a long way:
+Folders in QSnippet are **hierarchical** - you can nest sub-folders as deep as you need. Folder paths are stored as slash-delimited strings, e.g. `Email/Signatures` or `Code/Python/Django`.
 
 ```
 Email
+├── Signatures
+└── Out-of-Office
 Code
+├── Python
+└── JavaScript
 Support
-Personal
-Archive
+├── Common Issues
+└── Escalation
 ```
 
-Since you cannot nest folders, use descriptive names to distinguish related categories:
-
-```
-Email - Signatures
-Email - Responses
-Code - Python
-Code - JavaScript
-Support - Network
-Support - Installation
-```
-
-Tags are the recommended tool for cross-cutting concerns that sub-folders would otherwise handle. See [Using Tags Effectively](#using-tags-effectively) below.
+Anything you would previously have handled with naming conventions like `Email - Signatures` can now be a proper nested folder.
 
 ### Naming Folders
 
@@ -162,33 +152,44 @@ Clear, singular or plural:
 - "Code" or "Code Templates"
 - "Support" or "Support Responses"
 
-Since all folders are at the same level, be specific enough to avoid ambiguity:
-- Prefer "Email - Signatures" over just "Signatures"
-- Prefer "Code - Python" over just "Python"
+With nested folders you can now be as granular as you like without long workaround names:
+- `Email/Signatures` instead of "Email - Signatures"
+- `Code/Python` instead of "Code - Python"
 
 Avoid vague names:
 - "Stuff", "Misc", "Temp" - makes finding snippets harder later
 
 ### Folder Operations
 
-**Create folder:**
-1. Right-click in list
+**Create root folder:**
+1. Right-click on empty space in the list
 2. Select "Add Folder"
 3. Enter name
 4. Press Enter
+
+**Create sub-folder:**
+1. Right-click an existing folder
+2. Select "Add Sub-Folder"
+3. Enter name
+4. The folder is nested under the selected folder
+
+**Create via form:**
+1. Open the snippet form
+2. Type a slash-delimited path in the Folder field (e.g. `Email/Signatures`)
+3. Intermediate folders are created automatically on save
 
 **Rename folder:**
 1. Right-click folder
 2. Select "Rename Folder"
 3. Enter new name
 4. Press Enter
-5. Snippets automatically move
+5. Snippets and sub-folders automatically move to the new path
 
 **Delete folder:**
 1. Right-click folder
 2. Select "Delete Folder"
 3. Confirm the action
-4. Snippets in the folder become unfiled
+4. **Warning:** The folder, all its sub-folders, and all snippets inside are permanently deleted
 
 ## Using Tags Effectively
 

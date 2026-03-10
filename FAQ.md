@@ -173,28 +173,29 @@ Unlimited! Performance stays fast up to tens of thousands of snippets. Beyond th
 **Use both!** They work differently:
 
 **Folders:**
-- Flat organization (root-level only)
-- Browse by category
-- One folder per snippet
+- Hierarchical nested structure (e.g. `Email/Signatures`)
+- Browse by category using the tree view
+- One folder path per snippet
 
 **Tags:**
-- Cross-cutting labels
+- Cross-cutting labels that span multiple folders
 - Multiple tags per snippet
-- Group by keyword
+- Group by keyword regardless of folder location
 
 **Example:**
 ```
-Folders >> Email - Signatures, Code - Python
-Tags >> professional, urgent, template
+Folders >> Email/Signatures, Code/Python
+Tags    >> professional, urgent, template
 ```
 
 ### How do I organize 1000+ snippets?
 
 **Best practices:**
 
-1. **Create broad folders:**
-   - Email, Code, Support, Personal
-   - Use descriptive prefixes for grouping (e.g., "Email - Signatures")
+1. **Use nested folders:**
+   - `Email/Signatures`, `Email/Responses`
+   - `Code/Python`, `Code/JavaScript`
+   - `Support/Network`, `Support/Installation`
 
 2. **Use tags liberally:**
    - Professional, Urgent, Template

@@ -194,29 +194,39 @@ Location: San Diego, CA
 
 ### Folder Structure
 
-> **Note:** All folders are at the root level - nested/sub-folders are not currently supported.
+Folders support **nested sub-folders** using `/` as a path separator. Organize snippets into a hierarchy as deep as you need:
 
-Use descriptive names to group related snippets:
 ```
-Email - Signatures
-Email - Out-of-Office
-Code - Python
-Code - JavaScript
-Support - Common Issues
-Support - Escalation
+Email/
+  Signatures/
+  Out-of-Office/
+Code/
+  Python/
+  JavaScript/
+Support/
+  Common Issues/
+  Escalation/
 ```
+
+In the snippet list these appear as expandable tree nodes. The full folder path is stored as a slash-delimited string, for example `Email/Signatures`.
 
 ### Creating Folders
 
-**Method 1: Right-click**
+**Method 1: Right-click on empty space**
 1. Right-click in snippet list
 2. Select "Add Folder"
 3. Enter folder name
 
-**Method 2: While creating snippet**
+**Method 2: Add Sub-Folder (right-click on existing folder)**
+1. Right-click an existing folder
+2. Select "Add Sub-Folder"
+3. Enter the sub-folder name
+4. The new folder is nested under the selected folder
+
+**Method 3: While creating snippet**
 1. Click Folder dropdown
-2. Type a new folder name
-3. Press Enter to create
+2. Type a folder path using `/` for nesting (e.g. `Email/Signatures`)
+3. The folder hierarchy is created automatically on save
 
 ### Renaming Folders
 
@@ -227,7 +237,8 @@ Support - Escalation
 ### Deleting Folders
 
 1. Right-click folder >> "Delete Folder"
-2. Confirm (snippets inside are NOT deleted, moved to parent)
+2. Confirm
+3. **Warning:** The folder, all its sub-folders, and all snippets inside are permanently deleted
 
 ### Tags
 

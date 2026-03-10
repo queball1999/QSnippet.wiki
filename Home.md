@@ -52,6 +52,7 @@ Choose your path:
 2. **Want detailed instructions?** >> Read [[User Guide]]
 3. **Looking for specific help?** >> Check [[Troubleshooting]] or [[FAQ]]
 4. **Need advanced features?** >> Explore [[Placeholders]] and [[Settings]]
+5. **Want to contribute?** >> See [[Development]] for setup and testing guide
 
 ## Version Info
 

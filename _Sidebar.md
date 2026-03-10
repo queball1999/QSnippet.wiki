@@ -11,6 +11,9 @@
 - **[[Paste Methods]]** - Clipboard vs Keystroke
 - **[[Placeholders]]** - Dynamic tokens
 
+## Development
+- **[[Development]]** - Development setup and testing guide
+
 ## Reference
 - **[[Settings]]** - Configuration guide
 - **[[Troubleshooting]]** - Common issues

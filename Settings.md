@@ -25,10 +25,17 @@ Settings apply immediately in most cases. Some require restart to take effect.
 - **OFF:** Launches to system tray (stealth mode)
 - **Default:** OFF
 
-**Auto-Expand Folders** (Toggle)
+### Table Behavior
+
+**Auto-Expand Folders on Load** (Toggle)
 - **ON:** All folders open when QSnippet starts
 - **OFF:** Folders collapse on startup
 - **Default:** OFF
+
+**Expand on Search** (Toggle)
+- **ON:** All folders automatically expand when you perform a search
+- **OFF:** Folders stay in their current state when searching
+- **Default:** ON
 
 ### Extra Features
 

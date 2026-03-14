@@ -172,6 +172,121 @@ If a referenced snippet does not exist, a descriptive error is inserted in its p
 [Error - Could not locate snippet: /day]
 ```
 
+## Custom Placeholders (User-Defined)
+
+Create your own custom placeholders for values you frequently use. Unlike system placeholders which are automatic, custom placeholders store static values that you define.
+
+QSnippet includes these editable starter placeholders by default:
+- `{name}`
+- `{location}`
+- `{email}`
+- `{phone}`
+
+These start blank by default so you can fill in your own values.
+
+### Examples
+
+Common uses for custom placeholders:
+- **Email addresses** - `{work_email}` → `john.doe@company.com`
+- **Contact info** - `{phone}` → `(555) 123-4567`
+- **Company details** - `{company_name}` → `Acme Corp`
+- **Repeated text** - `{legal_disclaimer}` → Your standard disclaimer text
+- **Internal codes** - `{project_id}` → `PRJ-2026-001`
+
+### Creating Custom Placeholders
+
+1. Press **F6** or click **Tools >> Custom >> Manage Placeholders...**
+2. Click **Add** button
+3. Fill in the fields:
+   - **Name** - The placeholder identifier (letters and underscores only, 1-250 characters)
+   - **Value** - The text to insert
+   - **Description** - Optional description for reference
+4. Click **Save**
+
+### Using Custom Placeholders
+
+Once created, use custom placeholders in snippets just like system placeholders:
+
+**Snippet content:**
+```
+Email: {work_email}
+Phone: {phone}
+Company: {company_name}
+```
+
+**Output:**
+```
+Email: john.doe@company.com
+Phone: (555) 123-4567
+Company: Acme Corp
+```
+
+### Inserting via Menu
+
+Custom placeholders appear in the **Tools >> Custom** submenu for quick insertion:
+
+1. Click where you want to insert
+2. Go to **Tools >> Custom**
+3. Select your placeholder from the list
+4. It inserts as `{placeholder_name}` in the Snippet field
+
+### Editing & Deleting
+
+**To edit:**
+1. Press **F6** or open **Tools >> Custom >> Manage Placeholders...**
+2. Select the placeholder in the list
+3. Click **Edit**
+4. Modify the fields
+5. Click **Save**
+
+**To delete:**
+1. Press **F6** or open **Tools >> Custom >> Manage Placeholders...**
+2. Select the placeholder in the list
+3. Click **Delete**
+4. Confirm
+
+### Naming Rules
+
+- **Valid characters:** Letters (a-z, A-Z) and underscores (_)
+- **No spaces or special characters**
+- **Length:** 1-250 characters
+- **Case-sensitive:** `{email}` and `{Email}` are different
+- **No conflicts with system placeholders** - Can't use reserved names like `{date}`, `{time}`, `{greeting}`, etc.
+
+### Examples
+
+**Sales Team Setup:**
+```
+Name: sales_email
+Value: sales@company.com
+Description: Main sales team email
+
+Name: sales_phone
+Value: 1-800-SALES-CO
+Description: Sales hotline
+
+Name: response_time
+Value: 24 hours
+Description: Standard response timeframe
+```
+
+**Snippet using custom placeholders:**
+```
+Trigger: /sales_contact
+Text: For sales inquiries, reach us at:
+Email: {sales_email}
+Phone: {sales_phone}
+Response time: {response_time}
+```
+
+**Output when triggered:**
+```
+For sales inquiries, reach us at:
+Email: sales@company.com
+Phone: 1-800-SALES-CO
+Response time: 24 hours
+```
+
 ## Partial Support
 
 ### Limited in Simulate Typing Mode
@@ -184,7 +299,6 @@ Some placeholders work better with Clipboard paste method:
 | `{greeting}` | Supported | Supported |
 | `{location}` | Supported | Supported |
 | Special chars | Works | Limited support |
----
 
 ## Placeholder Reference
 
@@ -209,9 +323,14 @@ CONTEXT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 {greeting}      >> Good Afternoon
 {location}      >> Unknown Location
-```
 
----
+CUSTOM (User-Defined)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{your_name}     >> Custom value (example)
+{company}       >> Custom value (example)
+
+See "Custom Placeholders" section above for details
+```
 
 ## Troubleshooting
 

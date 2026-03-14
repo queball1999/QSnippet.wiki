@@ -52,14 +52,32 @@ See [[Paste Methods]] for a full breakdown of when each method applies.
 - If search is slow, **optimize the database:** export all snippets, delete them from QSnippet, then re-import - this defragments the database
 - Restarting QSnippet clears any in-memory buildup
 
+## Settings Corrupted or App Won't Start After Update
+
+**QSnippet crashes on startup with a "fatal error" message, especially after an app update.**
+
+This usually happens when settings are out of sync with the current version. Settings files may contain old format or outdated values.
+
+**Quick Fix:**
+1. Close QSnippet completely
+2. Delete your settings file:
+   - **Windows:** `C:\Users\[YourUsername]\AppData\Local\QSnippet\settings.yaml`
+   - **Linux:** `~/.local/share/qsnippet/settings.yaml`
+3. Restart QSnippet - it will regenerate settings with defaults
+
+**What you'll lose:** Custom setting preferences (all snippets are safe - they're stored separately)
+
+**What you'll keep:** All your snippets, folders, and tags remain untouched
+
 ## QSnippet Won't Start
 
 **The application doesn't open at all.**
 
 1. Check if QSnippet is already running in the background - look for a tray icon
 2. Try running as Administrator (Windows) or checking permissions (Linux)
-3. Collect logs if any are written, then [submit an issue](https://github.com/queball1999/QSnippet/issues)
-4. As a last resort, uninstall, restart, and reinstall
+3. If the issue is related to settings, see [Settings Corrupted or App Won't Start After Update](#settings-corrupted-or-app-wont-start-after-update) above
+4. Collect logs if any are written, then [submit an issue](https://github.com/queball1999/QSnippet/issues)
+5. As a last resort, uninstall, restart, and reinstall
 
 ## Snippets Disappeared
 

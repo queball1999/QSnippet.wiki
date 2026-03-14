@@ -26,6 +26,7 @@ Ctrl+F   Find/search snippets
 Ctrl+,   Show settings dialog
 Del      Delete selected snippet
 F2       Rename snippet
+F6       Open placeholder manager
 F7       Collect diagnostic logs
 F12      Show about dialog
 ```

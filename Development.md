@@ -17,6 +17,14 @@ This guide covers setting up your development environment, running tests, and co
    ```
 
 2. **Create and activate a virtual environment:**
+
+   Using the Makefile (creates `.venv` and installs `requirements.txt` in one step):
+   ```bash
+   make create-venv
+   make activate-venv   # prints the platform-specific activation command
+   ```
+
+   Or manually:
    ```bash
    # On Windows
    python -m venv venv
@@ -27,10 +35,12 @@ This guide covers setting up your development environment, running tests, and co
    source venv/bin/activate
    ```
 
-3. **Install dependencies:**
+3. **Install dependencies** (skip if you used `make create-venv` above):
    ```bash
    pip install -r requirements.txt
    ```
+
+   `make recreate-venv` wipes and rebuilds `.venv` from scratch if it ever gets into a bad state.
 
 ## Running Tests
 
@@ -79,17 +89,22 @@ python main.py
 ## Building a Release
 
 ### PyInstaller Build
-Create a standalone executable:
+The build scripts wrap PyInstaller with the correct icon and asset paths and read the version from `config/config.yaml`:
 
 ```bash
 # On Windows
-pyinstaller --noconfirm --onefile --windowed --icon ".\images\QSnippet.ico" --add-data ".\images:images" ".\QSnippet.py"
+.\tools\build.ps1
 
 # On Linux
-pyinstaller --noconfirm --onefile --windowed --icon "./images/QSnippet.ico" --add-data "./images:images" "./QSnippet.py"
+./tools/build.sh
 ```
 
-The executable will be created in the `dist/` directory.
+Equivalent to running PyInstaller directly with:
+```bash
+pyinstaller --noconfirm --onefile --windowed --icon "./assets/icons/QSnippet.ico" --add-data "./assets/icons:assets/icons" --add-data "./assets/images:assets/images" --name QSnippet "./QSnippet.py"
+```
+
+The executable is written to `output/windows/` (Windows) or the equivalent Linux output directory, not the default `dist/`.
 
 ## Project Structure
 
@@ -99,13 +114,16 @@ QSnippet/
 ├── main.py               # Alternative entry point
 ├── ui/                   # User interface components
 │   ├── window.py         # Main window
-│   ├── widgets/          # Custom widgets
+│   ├── theme_manager.py  # Theme, font, and color application
+│   ├── widgets/          # Custom widgets (forms, dialogs, vault UI)
+│   │   └── settings/     # Settings sidebar pages
 │   ├── menus/            # Menu components
 │   └── service.py        # Background service
 ├── utils/                # Utility modules
 │   ├── file_utils.py     # File operations
 │   ├── snippet_db.py     # Database interface
 │   ├── keyboard_utils.py # Keyboard listener
+│   ├── vault_manager.py  # Vault encryption
 │   └── config_utils.py   # Configuration management
 ├── tests/                # Test suite
 │   ├── conftest.py       # Pytest configuration
@@ -114,7 +132,8 @@ QSnippet/
 │   ├── core/             # Core logic tests
 │   └── db/               # Database tests
 ├── config/               # Configuration templates
-└── images/               # Application assets
+├── notices/              # Release notice files, shown after updates
+└── assets/               # Icons and images
 ```
 
 ## Code Guidelines

@@ -217,16 +217,18 @@ Tags    >> professional, urgent, template
 ### What placeholders are available?
 
 **Date/Time:**
-- `{date}` - ISO format (2026-03-02)
-- `{date_long}` - Full text (March 02, 2026)
-- `{time}` - 24hr (14:30)
-- `{time_ampm}` - 12hr (2:30 PM)
-- `{datetime}` - Full timestamp
-- `{weekday}`, `{month}`, `{year}`
+- `{{date}}` - ISO format (2026-03-02)
+- `{{date_long}}` - Full text (March 02, 2026)
+- `{{time}}` - 24hr (14:30)
+- `{{time_ampm}}` - 12hr (2:30 PM)
+- `{{datetime}}` - Full timestamp
+- `{{weekday}}`, `{{month}}`, `{{year}}`
 
 **Context:**
-- `{greeting}` - Time-based hello (e.g., "Good Morning", "Good Afternoon")
-- `{location}` - Your location (defaults to "Unknown Location" until configured)
+- `{{greeting}}` - Time-based hello (e.g., "Good Morning", "Good Afternoon")
+
+**Fill-in (typed fresh each time):**
+- `[[name]]` - Prompts you for a value in a dialog before the snippet is pasted
 
 See [[Placeholders]] for complete list.
 
@@ -250,7 +252,7 @@ No, triggers must be literal text. But you can:
 **Example:**
 ```
 Trigger: /date
-Snippet: Report created {date} at {time}
+Snippet: Report created {{date}} at {{time}}
 Result: Report created 2026-03-02 at 14:30
 ```
 
@@ -348,15 +350,9 @@ Your snippets stay yours, locally.
 
 ### Can I encrypt my snippets?
 
-Not currently. Snippets are stored in plaintext SQLite database.
+Yes. QSnippet has a built-in **Vault**: mark any folder as a vault folder and everything inside it is encrypted with AES-256-GCM, locked behind a password (plus an optional recovery code). Individual custom placeholders can be encrypted the same way, for things like API keys or passwords used across multiple snippets.
 
-**Workaround:**
-- Export snippets
-- Encrypt `.yaml` file with encryption tool
-- Store encrypted backup
-- Decrypt when needed
-
-> **Coming soon:** Built-in encryption option.
+Set it up from **Settings >> Vault >> Set Up Vault**. See [[Vault]] for the full guide.
 
 ## Features & Capabilities
 
@@ -417,3 +413,4 @@ See [[User Guide]] for full shortcut list.
 - **Having issues?** See [[Troubleshooting]] guide
 - **Want to explore features?** Read [[Features]] overview
 - **Learning placeholders?** Check [[Placeholders]] guide
+- **Want to encrypt sensitive snippets?** See the [[Vault]] guide

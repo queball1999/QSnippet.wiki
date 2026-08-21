@@ -161,7 +161,7 @@ Supported:
 
 **Clipboard** is faster overall since the snippet is inserted in one operation:
 
-- Clipboard insertion: ~50–150ms regardless of snippet length
+- Clipboard insertion: ~50-150ms regardless of snippet length
 - Simulate Typing: ~10ms per character - a 50-character snippet takes ~500ms
 
 ### Practical Impact

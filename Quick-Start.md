@@ -6,16 +6,18 @@ Get QSnippet up and running.
 
 ### Windows
 
-1. Download the latest `QSnippet-0.0.5.exe` installer
+1. Download the latest `.exe` installer from the [Releases page](https://github.com/queball1999/QSnippet/releases)
 2. Double-click to run the installer
 3. Follow the on-screen prompts
 4. QSnippet will launch automatically after installation
 
+A portable `.zip` build is also available if you would rather not run an installer.
+
 ### Linux
 
-1. Download the latest `.deb` package
+1. Download the latest `.deb` package from the [Releases page](https://github.com/queball1999/QSnippet/releases)
 2. Open terminal and navigate to the download folder
-3. Run: `sudo dpkg -i QSnippet-0.0.5.deb`
+3. Run: `sudo dpkg -i <downloaded-file>.deb`
 4. Launch from your applications menu or run `qsnippet`
 
 ## Your First Snippet (2 minutes)
@@ -87,7 +89,7 @@ Congratulations! You've created your first snippet!
 
 Now explore:
 - **[[Snippets Management]]** - Organize with folders and tags
-- **[[Placeholders]]** - Make snippets dynamic with {date}, {time}, etc.
+- **[[Placeholders]]** - Make snippets dynamic with {{date}}, {{time}}, etc.
 - **[[User Guide]]** - Learn all features in detail
 
 ## Tips & Tricks
@@ -99,6 +101,7 @@ Now explore:
 | **Keyboard shortcuts** | Use `Ctrl+N` (new), `Ctrl+S` (save), `Del` (delete) |
 | **Press Enter** | Toggle "Press Enter After Snippet" for snippets that need auto-submit |
 | **Disable snippets** | Turn off snippets temporarily with the toggle switch |
+| **Pop-out editor** | Click the pop-out button next to the Snippet field for a bigger editing window |
 
 ---
 

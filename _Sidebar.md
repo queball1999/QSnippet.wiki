@@ -10,9 +10,11 @@
 - **[[Snippets Management]]** - Create & organize
 - **[[Paste Methods]]** - Clipboard vs Keystroke
 - **[[Placeholders]]** - Dynamic tokens
+- **[[Vault]]** - Encrypted snippet storage
 
 ## Development
 - **[[Development]]** - Development setup and testing guide
+- **[[Database Schema]]** - Tables, indexes, FTS, and concurrency model
 
 ## Reference
 - **[[Settings]]** - Configuration guide

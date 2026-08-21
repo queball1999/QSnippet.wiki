@@ -18,7 +18,8 @@ QSnippet is a powerful, lightweight text expansion tool that lets you create cus
 - **[[Features]]** - Overview of all QSnippet capabilities
 - **[[Snippets Management]]** - Create, edit, and organize snippets
 - **[[Paste Methods]]** - Clipboard vs. Keystroke modes explained
-- **[[Placeholders]]** - Dynamic content with tokens like {date}, {time}, etc.
+- **[[Placeholders]]** - Dynamic content with tokens like {{date}}, {{time}}, and fill-in `[[fields]]`
+- **[[Vault]]** - Encrypted folders and placeholders for sensitive snippets
 - **[[Settings]]** - Customize your QSnippet experience
 - **[[Troubleshooting]]** - Common issues and solutions
 - **[[FAQ]]** - Frequently asked questions
@@ -29,7 +30,11 @@ QSnippet is a powerful, lightweight text expansion tool that lets you create cus
 
 **Multiple Paste Methods** - Choose between clipboard paste or keystroke simulation
 
-**Dynamic Placeholders** - Insert dates, times, greetings, locations, and more
+**Dynamic Placeholders** - Insert dates, times, greetings, and fill-in-per-use fields
+
+**Vault Encryption** - Lock entire folders or individual placeholders behind AES-256-GCM encryption
+
+**Themeable** - Five built-in themes, custom accent colors, and adjustable UI scale
 
 **Organized Storage** - Organize snippets into folders and tag them for easy searching
 
@@ -51,12 +56,12 @@ Choose your path:
 1. **New to QSnippet?** >> Start with [[Quick Start]]
 2. **Want detailed instructions?** >> Read [[User Guide]]
 3. **Looking for specific help?** >> Check [[Troubleshooting]] or [[FAQ]]
-4. **Need advanced features?** >> Explore [[Placeholders]] and [[Settings]]
+4. **Need advanced features?** >> Explore [[Placeholders]], [[Vault]], and [[Settings]]
 5. **Want to contribute?** >> See [[Development]] for setup and testing guide
 
 ## Version Info
 
-- **Current Version:** 0.0.6-beta
+- **Current Version:** 0.0.7 (in development)
 - **Status:** Beta
 - **License:** See LICENSE file
-- **Last Updated:** March 9, 2026
+- **Last Updated:** August 21, 2026

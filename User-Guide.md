@@ -36,6 +36,7 @@ The QSnippet window has three main sections:
 ### Toolbar Buttons
 
 | Button | Shortcut | Purpose |
+|--------|----------|---------|
 | **New** | `Ctrl+N` | Create new snippet |
 | **Save** | `Ctrl+S` | Save current snippet |
 | **Delete** | `Del` | Delete selected snippet |
@@ -43,10 +44,10 @@ The QSnippet window has three main sections:
 
 ### Menu Bar
 
-- **File** - New, Save, Import, Export, Exit
-- **Edit** - Undo, Redo, Cut, Copy, Paste, Settings
-- **Tools** - Insert date/time placeholders
-- **Help** - Logs, Log Level, About
+- **File** - New, Save, Import, Export, Close, Exit
+- **Edit** - Undo, Redo, Cut, Copy, Paste, Rename, Settings
+- **Tools** - Date/Time and Context placeholders, Custom placeholders and Manage Placeholders
+- **Help** - Collect Logs, Backup History, Release History, Report a Bug, Log Level, About
 
 ## Creating Snippets
 
@@ -66,7 +67,8 @@ The QSnippet window has three main sections:
 **Snippet Content**
 - The actual text that gets inserted
 - Can be a single line or multiple paragraphs
-- Click `{` to insert dynamic placeholders
+- Type `{{` to insert value placeholders, or `[[` to insert fill-in-per-use placeholders
+- Click the pop-out button next to the field to edit in a larger window
 
 ### Organization
 
@@ -134,60 +136,63 @@ The QSnippet window has three main sections:
 
 ## Using Placeholders
 
-Placeholders are dynamic tokens that insert contextual information.
+Placeholders are dynamic tokens that insert contextual information. QSnippet has two kinds: value placeholders (`{{name}}`) that resolve to a stored value, and fill-in placeholders (`[[name]]`) that prompt you for a value each time the snippet is used. See [[Placeholders]] for the complete guide.
 
 ### Date/Time Placeholders
 
 | Placeholder | Example Output | Use Case |
 |-------------|----------------|----------|
-| `{date}` | 2026-03-02 | ISO timestamps |
-| `{date_long}` | March 02, 2026 | Formal letters |
-| `{time}` | 14:30 | Log entries |
-| `{time_ampm}` | 2:30 PM | User-friendly times |
-| `{datetime}` | 2026-03-02 14:30 | Timestamps |
-| `{weekday}` | Monday | Scheduling |
-| `{month}` | March | Archive organization |
-| `{year}` | 2026 | Copyright notices |
+| `{{date}}` | 2026-03-02 | ISO timestamps |
+| `{{date_long}}` | March 02, 2026 | Formal letters |
+| `{{time}}` | 14:30 | Log entries |
+| `{{time_ampm}}` | 2:30 PM | User-friendly times |
+| `{{datetime}}` | 2026-03-02 14:30 | Timestamps |
+| `{{weekday}}` | Monday | Scheduling |
+| `{{month}}` | March | Archive organization |
+| `{{year}}` | 2026 | Copyright notices |
 
 ### Context Placeholders
 
 | Placeholder | Example Output | Setup Required |
 |-------------|----------------|----------------|
-| `{greeting}` | Good Afternoon | None |
-| `{location}` | San Diego, CA | Set your location in Settings |
+| `{{greeting}}` | Good Afternoon | None |
+
+### Fill-In Placeholders
+
+| Placeholder | Behavior |
+|-------------|----------|
+| `[[name]]` | Prompts you for a value in a dialog before the snippet is pasted |
 
 ### Using Placeholders in Snippets
 
 1. Click in the Snippet field
-2. Type `{` to show autocomplete popup
+2. Type `{{` to show the value-placeholder autocomplete popup, or `[[` for a fill-in placeholder
 3. Select your placeholder
 4. Or manually type the full placeholder
 
 ### Example: Customer Support Email
 
 ```
-{greeting},
+{{greeting}},
 
-Thank you for reaching out on {date_long} at {time}.
+Thank you for reaching out on {{date_long}} at {{time}} about [[issue_summary]].
 
 [Your response here]
 
 Best regards,
 [Your Name]
-Location: {location}
 ```
 
-**When inserted at 3:30 PM on March 2, 2026:**
+**When inserted at 3:30 PM on March 2, 2026** (after typing "a login problem" into the fill-in prompt):
 ```
 Good Afternoon,
 
-Thank you for reaching out on March 02, 2026 at 15:30.
+Thank you for reaching out on March 02, 2026 at 15:30 about a login problem.
 
 [Your response here]
 
 Best regards,
 [Your Name]
-Location: San Diego, CA
 ```
 
 ## Organizing with Folders & Tags

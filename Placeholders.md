@@ -4,23 +4,23 @@ Make your snippets even more powerful with dynamic placeholders that insert cont
 
 ## What Are Placeholders?
 
-Placeholders are special tokens wrapped in curly braces `{}` that get replaced when your snippet is inserted.
+Placeholders are special tokens wrapped in double curly braces `{{ }}` that get replaced when your snippet is inserted.
 
 ### Example
 
 **Snippet with placeholders:**
 ```
-Support ticket created on {date} at {time}
-From: {location}
-Greeting: {greeting}
+Support ticket created on {{date}} at {{time}}
+Greeting: {{greeting}}
 ```
 
 **When inserted at 2:30 PM on March 2, 2026:**
 ```
 Support ticket created on 2026-03-02 at 14:30
-From: San Diego, CA
 Greeting: Good Afternoon
 ```
+
+> **Note:** Older QSnippet versions used single braces (`{date}`). The first time you open QSnippet after updating, any snippet using the old single-brace form is rewritten to the new double-brace form automatically. A backup is taken first, so nothing is lost in the process.
 
 ## Date & Time Placeholders
 
@@ -30,44 +30,44 @@ Automatically insert current date and time in various formats.
 
 | Token | Format | Example |
 |-------|--------|---------|
-| `{date}` | ISO 8601 | 2026-03-02 |
-| `{date_long}` | Full text | March 02, 2026 |
-| `{time}` | 24-hour | 14:30 |
-| `{time_ampm}` | 12-hour | 2:30 PM |
-| `{datetime}` | Full | 2026-03-02 14:30 |
-| `{weekday}` | Day name | Monday |
-| `{month}` | Month name | March |
-| `{year}` | Year | 2026 |
-| `{hour}` | Hour (24-hr) | 14 |
-| `{minute}` | Minute | 30 |
-| `{second}` | Second | 07 |
+| `{{date}}` | ISO 8601 | 2026-03-02 |
+| `{{date_long}}` | Full text | March 02, 2026 |
+| `{{time}}` | 24-hour | 14:30 |
+| `{{time_ampm}}` | 12-hour | 2:30 PM |
+| `{{datetime}}` | Full | 2026-03-02 14:30 |
+| `{{weekday}}` | Day name | Monday |
+| `{{month}}` | Month name | March |
+| `{{year}}` | Year | 2026 |
+| `{{hour}}` | Hour (24-hr) | 14 |
+| `{{minute}}` | Minute | 30 |
+| `{{second}}` | Second | 07 |
 
 ### Examples in Context
 
 **Log Entry Snippet:**
 ```
-[{datetime}] ERROR: {error_message}
+[{{datetime}}] ERROR: {{error_message}}
 ```
 
 **Email Header:**
 ```
-Date: {date_long}
-Time: {time_ampm}
+Date: {{date_long}}
+Time: {{time_ampm}}
 ```
 
 **Report Header:**
 ```
-Monthly Report - {month} {year}
-Generated: {date} at {time}
+Monthly Report - {{month}} {{year}}
+Generated: {{date}} at {{time}}
 ```
 
 ## Smart Context Placeholders
 
-Context-aware tokens that adapt to your settings and environment.
+Context-aware tokens that adapt to the time of day.
 
 ### Greeting Placeholder
 
-`{greeting}` - Time-based greeting that changes throughout the day.
+`{{greeting}}` - Time-based greeting that changes throughout the day.
 
 | Time | Output |
 |------|--------|
@@ -78,67 +78,41 @@ Context-aware tokens that adapt to your settings and environment.
 
 **Example:**
 ```
-{greeting}! Hope you're having a great day.
+{{greeting}}! Hope you're having a great day.
 ```
 
 **At 10 AM:** `Good Morning! Hope you're having a great day.`
 
 **At 3 PM:** `Good Afternoon! Hope you're having a great day.`
 
-### Location Placeholder
-
-> Not currently working, will default to `Unknown Location`
-
-`{location}` - Your configured location.
-
-**Setup:**
-1. Edit >> Settings
-2. Find "Location"
-3. Enter your city or region
-4. Save
-
-**Example:**
-```
----
-From: {location}
-Date: {date}
----
-```
-
-**Output (if location is "San Diego, CA"):**
-```
----
-From: San Diego, CA
-Date: 2026-03-02
----
-```
-
-## Inserting Placeholders
+## Inserting Value Placeholders
 
 ### Method 1: Autocomplete (Recommended)
 
 1. Click in the Snippet field
-2. Type `{` (opening brace)
+2. Type `{{` (two opening braces)
 3. Autocomplete menu appears
 4. Use arrow keys to navigate
 5. Press Enter to insert
 
+A single `{` no longer opens the autocomplete popup. This avoids the popup firing accidentally while you type ordinary text or code that happens to contain a brace.
+
 ### Method 2: Manual Entry
 
 1. Type or paste the full placeholder
-2. Example: `{date}`, `{greeting}`, `{location}`
+2. Example: `{{date}}`, `{{greeting}}`
 3. QSnippet recognizes and replaces it
 
 ### Method 3: Menu Insertion
 
 1. Click Menu >> Tools
-2. Select Date/Time category
-3. Choose token (e.g., "Date")
+2. Select **Date/Time** or **Context** submenu
+3. Choose a token (e.g., "Date")
 4. Inserted at cursor position
 
-## Nesting & Combining
+## Nesting & Combining Snippets
 
-Snippets can reference other snippets, letting you build reusable building blocks that compose into larger ones. To embed a snippet, use its trigger wrapped in curly braces - for example, `{/day}`.
+Snippets can reference other snippets, letting you build reusable building blocks that compose into larger ones. To embed a snippet, use its trigger wrapped in **single** curly braces - for example, `{/day}`. This is a separate syntax from the double-brace value placeholders above; it references another snippet by trigger instead of inserting a value.
 
 ### Example
 
@@ -177,21 +151,21 @@ If a referenced snippet does not exist, a descriptive error is inserted in its p
 Create your own custom placeholders for values you frequently use. Unlike system placeholders which are automatic, custom placeholders store static values that you define.
 
 QSnippet includes these editable starter placeholders by default:
-- `{name}`
-- `{location}`
-- `{email}`
-- `{phone}`
+- `{{name}}`
+- `{{location}}`
+- `{{email}}`
+- `{{phone}}`
 
 These start blank by default so you can fill in your own values.
 
 ### Examples
 
 Common uses for custom placeholders:
-- **Email addresses** - `{work_email}` → `john.doe@company.com`
-- **Contact info** - `{phone}` → `(555) 123-4567`
-- **Company details** - `{company_name}` → `Acme Corp`
-- **Repeated text** - `{legal_disclaimer}` → Your standard disclaimer text
-- **Internal codes** - `{project_id}` → `PRJ-2026-001`
+- **Email addresses** - `{{work_email}}` becomes `john.doe@company.com`
+- **Contact info** - `{{phone}}` becomes `(555) 123-4567`
+- **Company details** - `{{company_name}}` becomes `Acme Corp`
+- **Repeated text** - `{{legal_disclaimer}}` becomes your standard disclaimer text
+- **Internal codes** - `{{project_id}}` becomes `PRJ-2026-001`
 
 ### Creating Custom Placeholders
 
@@ -209,9 +183,9 @@ Once created, use custom placeholders in snippets just like system placeholders:
 
 **Snippet content:**
 ```
-Email: {work_email}
-Phone: {phone}
-Company: {company_name}
+Email: {{work_email}}
+Phone: {{phone}}
+Company: {{company_name}}
 ```
 
 **Output:**
@@ -228,7 +202,7 @@ Custom placeholders appear in the **Tools >> Custom** submenu for quick insertio
 1. Click where you want to insert
 2. Go to **Tools >> Custom**
 3. Select your placeholder from the list
-4. It inserts as `{placeholder_name}` in the Snippet field
+4. It inserts as `{{placeholder_name}}` in the Snippet field
 
 ### Editing & Deleting
 
@@ -250,8 +224,8 @@ Custom placeholders appear in the **Tools >> Custom** submenu for quick insertio
 - **Valid characters:** Letters (a-z, A-Z) and underscores (_)
 - **No spaces or special characters**
 - **Length:** 1-250 characters
-- **Case-sensitive:** `{email}` and `{Email}` are different
-- **No conflicts with system placeholders** - Can't use reserved names like `{date}`, `{time}`, `{greeting}`, etc.
+- **Case-sensitive:** `{{email}}` and `{{Email}}` are different
+- **No conflicts with system placeholders** - Can't use reserved names like `date`, `time`, `greeting`, etc.
 
 ### Examples
 
@@ -274,9 +248,9 @@ Description: Standard response timeframe
 ```
 Trigger: /sales_contact
 Text: For sales inquiries, reach us at:
-Email: {sales_email}
-Phone: {sales_phone}
-Response time: {response_time}
+Email: {{sales_email}}
+Phone: {{sales_phone}}
+Response time: {{response_time}}
 ```
 
 **Output when triggered:**
@@ -287,6 +261,108 @@ Phone: 1-800-SALES-CO
 Response time: 24 hours
 ```
 
+## Dynamic Fill-In Placeholders
+
+Value placeholders like `{{date}}` or `{{company_name}}` always resolve to the same thing. When you need to type something different every time you use a snippet, use a **fill-in placeholder** instead, written with double square brackets: `[[name]]`.
+
+When a snippet containing `[[fields]]` is triggered, QSnippet pauses and shows a **Fill in Snippet Details** dialog so you can type a value for each field before the snippet is pasted.
+
+### Example
+
+```
+Trigger: /followup
+Text: Hi [[customer_name]], following up on ticket [[ticket_id]]. We expect a resolution by [[eta]].
+```
+
+Triggering `/followup` opens a small form asking for `customer_name`, `ticket_id`, and `eta`. Whatever you type is substituted into the text before it is pasted.
+
+### Inserting Fill-In Placeholders
+
+1. Click in the Snippet field
+2. Type `[[` (two opening square brackets)
+3. Autocomplete menu appears, just like the `{{` popup
+4. Type a name and press Enter to insert `[[name]]`
+
+A single `[` does not open the popup, for the same reason a single `{` does not.
+
+### Single Form vs. Sequential
+
+By default all fields appear at once in a single form. You can instead show them one at a time as a step-by-step wizard:
+
+1. Open **Edit >> Settings**
+2. Go to **General >> Dynamic Placeholders**
+3. Set **Dialog Mode** to:
+   - **Single Form** - every field shown together (default)
+   - **Sequential** - one field per step, useful for long forms
+4. Save
+
+### Leaving a Field Blank
+
+If you submit the dialog with a field left empty, QSnippet removes the stray whitespace that field would otherwise leave behind, so you do not end up with a blank line or a double space where the value would have gone.
+
+### Fill-In vs. Value Placeholders
+
+| | `{{name}}` | `[[name]]` |
+|---|---|---|
+| Source of value | System token or a saved custom placeholder | Typed fresh each time the snippet is used |
+| Prompts a dialog | No | Yes, before pasting |
+| Autocomplete trigger | `{{` | `[[` |
+| Good for | Repeated, unchanging values | Values that differ per use (names, ticket numbers, dates you choose) |
+
+## Encrypted Custom Placeholders (Vault-Protected)
+
+For sensitive information like passwords, API keys, or private tokens, you can create **vault-encrypted** custom placeholders. These store their values encrypted in the database and require the vault to be unlocked before they can be expanded.
+
+### When to Use Encrypted Placeholders
+
+- **API keys** - Store auth tokens securely
+- **Passwords** - Keep credentials encrypted at rest
+- **Private URLs** - Internal resource links
+- **Sensitive IDs** - Account numbers, SSNs, etc.
+- **Access codes** - Confidential information
+
+### Creating an Encrypted Placeholder
+
+1. Press **F6** or click **Tools >> Custom >> Manage Placeholders...**
+2. Click **Add** button
+3. Fill in the fields:
+   - **Name** - The placeholder identifier
+   - **Value** - Your sensitive information (will be encrypted)
+   - **Description** - Optional note about what this placeholder contains
+   - **Vault Encrypted** - Check this box to enable encryption
+4. The vault must be unlocked to save encrypted placeholders
+5. Click **Save**
+
+### Using Encrypted Placeholders
+
+Once created, encrypted placeholders work just like regular custom placeholders in snippets:
+
+```
+Trigger: /deploy
+Text: Deploy with API key: {{deploy_key}}
+```
+
+**When you trigger this snippet:**
+- If the vault is already unlocked, the placeholder expands immediately
+- If the vault is locked, you'll be prompted to unlock it first (same as encrypted snippets)
+- After unlock, the decrypted value is inserted
+
+### Viewing Encrypted Placeholders
+
+In the Placeholder Manager:
+- Encrypted custom placeholders show a lock icon in the Type column
+- If the vault is unlocked, you can view and edit the decrypted value
+- If the vault is locked, the value field shows a "Vault locked - unlock to view or edit" message and cannot be edited
+
+### Security Notes
+
+- Encrypted placeholder values are stored as AES-256-GCM ciphertext
+- They are never stored in plaintext on disk
+- The vault password is required to decrypt them
+- If you forget your vault password, you won't be able to recover encrypted values
+
+See [[Vault]] for the full encryption design.
+
 ## Partial Support
 
 ### Limited in Simulate Typing Mode
@@ -296,8 +372,7 @@ Some placeholders work better with Clipboard paste method:
 | Placeholder | Clipboard | Simulate Typing |
 |-------------|-----------|-----------------|
 | Date/Time tokens | Supported | Supported |
-| `{greeting}` | Supported | Supported |
-| `{location}` | Supported | Supported |
+| `{{greeting}}` | Supported | Supported |
 | Special chars | Works | Limited support |
 
 ## Placeholder Reference
@@ -306,30 +381,33 @@ Some placeholders work better with Clipboard paste method:
 
 ```
 DATE & TIME
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-{date}          >> 2026-03-02
-{date_long}     >> March 02, 2026
-{time}          >> 14:30
-{time_ampm}     >> 2:30 PM
-{datetime}      >> 2026-03-02 14:30
-{weekday}       >> Monday
-{month}         >> March
-{year}          >> 2026
-{hour}          >> 14
-{minute}        >> 30
-{second}        >> 07
+====================================
+{{date}}          becomes  2026-03-02
+{{date_long}}     becomes  March 02, 2026
+{{time}}          becomes  14:30
+{{time_ampm}}     becomes  2:30 PM
+{{datetime}}      becomes  2026-03-02 14:30
+{{weekday}}       becomes  Monday
+{{month}}         becomes  March
+{{year}}          becomes  2026
+{{hour}}          becomes  14
+{{minute}}        becomes  30
+{{second}}        becomes  07
 
 CONTEXT
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-{greeting}      >> Good Afternoon
-{location}      >> Unknown Location
+====================================
+{{greeting}}      becomes  Good Afternoon
 
 CUSTOM (User-Defined)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-{your_name}     >> Custom value (example)
-{company}       >> Custom value (example)
+====================================
+{{your_name}}     becomes  Custom value (example)
+{{company}}       becomes  Custom value (example)
 
-See "Custom Placeholders" section above for details
+FILL-IN (Typed per use)
+====================================
+[[customer_name]] prompts for a value before pasting
+
+See "Custom Placeholders" and "Dynamic Fill-In Placeholders" above for details
 ```
 
 ## Troubleshooting
@@ -339,9 +417,9 @@ See "Custom Placeholders" section above for details
 **Problem:** Placeholder appears in output unchanged
 
 **Solutions:**
-1. Check spelling - `{date}` not `{Date}` (case matters)
-2. Verify spacing - No spaces in `{ date }`
-3. Check braces - Must be curly `{}` not square `[]`
+1. Check spelling - `{{date}}` not `{{Date}}` (case matters)
+2. Verify spacing - No spaces in `{{ date }}`
+3. Check braces - Value placeholders use doubled curly braces `{{}}`, fill-in placeholders use doubled square brackets `[[]]`, and neither a single `{` nor a single `[` will open the autocomplete popup or resolve on its own
 4. Try Clipboard method - Simulate Typing mode has limitations
 
 ### Wrong Date/Time
@@ -350,19 +428,8 @@ See "Custom Placeholders" section above for details
 
 **Solutions:**
 1. Check system clock - Verify computer time is correct
-2. Check timezone - Set correct timezone in Settings
-3. Restart QSnippet - May need refresh
-4. Check locale - System locale affects date format
-
-### Location Not Showing
-
-**Problem:** `{location}` shows blank or default
-
-**Solutions:**
-1. Set location in Settings >> Placeholders
-2. Save settings (important!)
-3. Restart QSnippet if newly configured
-4. Check for typos in location field
+2. Restart QSnippet - May need refresh
+3. Check locale - System locale affects date format
 
 ---
 

@@ -14,6 +14,7 @@
 
 ## Development
 - **[[Development]]** - Development setup and testing guide
+- **[[Release Pipeline]]** - Cutting dev and main releases, CI gates, local builds
 - **[[Database Schema]]** - Tables, indexes, FTS, and concurrency model
 
 ## Reference

@@ -88,6 +88,33 @@ python main.py
 
 ## Building a Release
 
+See **[[Release Pipeline]]** for the full picture: tag conventions, what runs on a pull request, branch protection, and how releases are signed and published. This section covers a local build.
+
+### Make targets
+```bash
+make updater      # build the branded updater into output/<platform>
+make build        # updater, PyInstaller binary, portable archive, installer
+make build-deb    # Linux only, run after make build
+make test         # pytest
+make lint         # the same two flake8 passes CI runs
+```
+
+### The updater comes first
+A packaged build ships a branded updater binary beside the application, and QSnippet verifies it against a hash stamped into `config/build_info.py` before launching it. CI builds it in the `build_updater` workflow; locally you build it yourself:
+
+```bash
+# Clone QUpdateTool beside this repo, or point at an existing checkout
+git clone https://github.com/queball1999/QUpdateTool.git ../QUpdateTool
+
+# Windows
+.\tools\build_updater.ps1
+
+# Linux
+./tools/build_updater.sh
+```
+
+`QSnippet.iss` requires `output\windows\updater.exe` and aborts the Inno Setup compile without it. On Linux the `.deb` still packages, but with no updater in it.
+
 ### PyInstaller Build
 The build scripts wrap PyInstaller with the correct icon and asset paths and read the version from `config/config.yaml`:
 
@@ -105,6 +132,8 @@ pyinstaller --noconfirm --onefile --windowed --icon "./assets/icons/QSnippet.ico
 ```
 
 The executable is written to `output/windows/` (Windows) or the equivalent Linux output directory, not the default `dist/`.
+
+`tools/local_build.ps1` (what `make build` calls on Windows) runs the whole Windows chain: updater, hash stamp, PyInstaller, Inno Setup, optional GPG signing.
 
 ## Project Structure
 
@@ -271,6 +300,8 @@ Contributions are welcome! Please:
 5. Commit with clear messages
 6. Push to your fork
 7. Submit a pull request
+
+Every pull request into `main`, `dev`, or `staging` runs flake8 and the test suite on Ubuntu and Windows. Both must pass before the PR can be merged; see **[[Release Pipeline]]**.
 
 ## Support
 
